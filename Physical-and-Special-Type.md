@@ -1,1 +1,2 @@
-test
+Pokemon attack/damage types are split between Physical (Attack Stat) and Special (Special Stat).  
+We can find this information here [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
