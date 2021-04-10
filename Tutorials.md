@@ -13,3 +13,4 @@ Here's all we have so far:
 - [How to add a new…](#how-to-add-a-new)
 
 ## How to add a new...
+- [Type (Dark/Steel/Fairy)](Add-a-new-Type)
