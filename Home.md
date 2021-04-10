@@ -3,4 +3,4 @@ Welcome to the rsbs_proudeyes wiki!
 
 ## Pages
 
-- **[Tutorials](Tutorials):** Lots of how-to guides for making custom games.
+- **[Tutorials](Tutorials):**  Will try to walk through how some of the changes are implemented.
