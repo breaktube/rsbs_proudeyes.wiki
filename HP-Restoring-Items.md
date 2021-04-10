@@ -18,6 +18,8 @@ Lets start by visiting to line 1074  [engine/items/items.asm](../blob/a75bb3c8fe
 	jr z, .addHealAmount
 	ld b, 20 ; Potion heal amount
 ```
+Above displays how many health-points(HP) each item recovers.  
+Now let's try to change the values : 
 
 We want to change SODA_POP from healing 60HP to healing 80HP;
 
