@@ -183,7 +183,6 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 -db NORMAL ; species type 2
  ...
 ```
-
 - [clefable.asm](../blob/master/data/baseStats/clefable.asm):
 ```diff
  db DEX_CLEFABLE
@@ -195,7 +194,6 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 -db NORMAL ; species type 2
  ...
 ```
-
 - [jigglypuff.asm](../blob/master/data/baseStats/jigglypuff.asm):
 ```diff
  db DEX_JIGGLYPUFF
@@ -206,7 +204,6 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 -db NORMAL ; species type 2
  ...
 ```
-
 - [wigglytuff.asm](../blob/master/data/baseStats/wigglytuff.asm):
 ```diff
  db DEX_WIGGLYTUFF
@@ -217,7 +214,6 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 -db NORMAL ; species type 2
  ...
 ```
-
 - [mrmime.asm](../blob/master/data/baseStats/mrmime.asm):
 ```diff
  db DEX_MR_MIME
@@ -228,7 +224,6 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 -db PSYCHIC ; species type 2
  ...
 ```
-
 - [magnemite.asm](../blob/master/data/baseStats/magnemite.asm):
 ```diff
  db DEX_MAGNEMITE
@@ -239,7 +234,6 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 -db ELECTRIC ; species type 2
  ...
 ```
-
 - [magneton.asm](../blob/master/data/baseStats/magneton.asm):
 ```diff
  db DEX_MAGNETON
@@ -250,8 +244,6 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 -db ELECTRIC ; species type 2
  ...
 ```
-
-
 
 ## 5. Update the move types
 Luckily, one move in Gen I did get retrofitted to be Dark type in Gen II onwards. That move is Bite. So, edit the type column in [data/moves.asm](../blob/master/data/moves.asm):
