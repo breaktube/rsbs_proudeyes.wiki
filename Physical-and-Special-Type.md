@@ -24,8 +24,8 @@ We can find this information here [constants/type_constants.asm](../blob/master/
 From the range $00 to $13  
 The attack type will be calculated at Physical.  
 From the range $14 to $1A  
-The attack type will be calculated at Special. 
-Lets make FIRE and DRAGON type Physical 
+The attack type will be calculated at Special.  
+Lets make FIRE and DRAGON type Physical  
 While making GHOST type Special. 
 
 ```diff
