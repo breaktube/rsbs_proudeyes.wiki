@@ -169,19 +169,89 @@ Edit [data/type_effects.asm](../blob/master/data/type_effects.asm):
         db $ff
 ```
 ## 4. Update Pokemon Types
-Technically, no Gen I Pokemon in their base form had the Dark type retrofitted onto them. So, as an example, we'll give it to Gyarados, who has it in its Mega Evolution.
+Technically, no Gen I Pokemon in their base form had the Dark type retrofitted onto them. 
+So, as an example, we'll show some that gained STEEL & FAIRY Types later on.
 Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
-- [gyarados.asm](../blob/master/data/baseStats/gyarados.asm):
+- [clefairy.asm](../blob/master/data/baseStats/clefairy.asm):
 ```diff
- dex DEX_GYARADOS
+ db DEX_CLEFAIRY
+ ...
+ db 60 ; base special
++db FAIRY ; species type 1
++db FAIRY ; species type 2 
+-db NORMAL ; species type 1
+-db NORMAL ; species type 2
+ ...
+```
+
+- [clefable.asm](../blob/master/data/baseStats/clefable.asm):
+```diff
+ db DEX_CLEFABLE
+ ...
+ db 85 ; base special
++db FAIRY ; species type 1
++db FAIRY ; species type 2 
+-db NORMAL ; species type 1
+-db NORMAL ; species type 2
+ ...
+```
+
+- [jigglypuff.asm](../blob/master/data/baseStats/jigglypuff.asm):
+```diff
+ db DEX_JIGGLYPUFF
+ ...
+ db 25 ; base special
+ db NORMAL ; species type 1
++db FAIRY  ; species type 2 
+-db NORMAL ; species type 2
+ ...
+```
+
+- [wigglytuff.asm](../blob/master/data/baseStats/wigglytuff.asm):
+```diff
+ db DEX_WIGGLYTUFF
+ ...
+ db 50 ; base special
+ db NORMAL ; species type 1
++db FAIRY  ; species type 2 
+-db NORMAL ; species type 2
+ ...
+```
+
+- [mrmime.asm](../blob/master/data/baseStats/mrmime.asm):
+```diff
+ db DEX_MR_MIME
  ...
  db 100 ; base special
- db WATER ; species type 1
-+db DARK ; species type 2
--db FLYING ; species type 2
+ db PSYCHIC ; species type 1
++db FAIRY   ; species type 2 
+-db PSYCHIC ; species type 2
  ...
- db 0 ; padding
 ```
+
+- [magnemite.asm](../blob/master/data/baseStats/magnemite.asm):
+```diff
+ db DEX_MAGNEMITE
+ ...
+ db 95 ; base special
+ db ELECTRIC ; species type 1
++db STEEL    ; species type 2 
+-db ELECTRIC ; species type 2
+ ...
+```
+
+- [magneton.asm](../blob/master/data/baseStats/magneton.asm):
+```diff
+ db DEX_MAGNETON
+ ...
+ db 120 ; base special
+ db ELECTRIC ; species type 1
++db STEEL    ; species type 2 
+-db ELECTRIC ; species type 2
+ ...
+```
+
+
 
 ## 5. Update the move types
 Luckily, one move in Gen I did get retrofitted to be Dark type in Gen II onwards. That move is Bite. So, edit the type column in [data/moves.asm](../blob/master/data/moves.asm):
