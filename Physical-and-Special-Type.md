@@ -21,9 +21,10 @@ We can find this information here [constants/type_constants.asm](../blob/master/
  DRAGON   EQU $1A
 ```
 
-From the range $00 to $13 
+From the range $00 to $13  
 The attack type will be calculated at Physical.  
-From the range $14 to $1A The attack type will be calculated at Special. 
+From the range $14 to $1A  
+The attack type will be calculated at Special. 
 Lets make FIRE and DRAGON type Physical 
 While making GHOST type Special. 
 
