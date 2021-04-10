@@ -20,9 +20,13 @@ Lets start by visiting to line 1074  [engine/items/items.asm](../blob/a75bb3c8fe
 ```
 
 We want to change SODA_POP from healing 60HP to healing 80HP;
+
 We want to change LEMONADE from healing 80HP to healing 120HP;
+
 We want to change FRESH_WATER from healing 50HP to healing 40HP;
+
 We want to change HYPER_POTION from healing 200HP to healing 180HP;
+
 We want to change SUPER_POTION from healing 50HP to healing 60HP;
 
 ```diff
