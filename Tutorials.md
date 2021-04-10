@@ -16,4 +16,4 @@ Here's all we have so far:
 - [Type (Dark/Steel/Fairy)](Add-a-new-Type)
 
 ## How to edit the...
-- [Potions](HP Restoring Items)
+- [Potions](HP_Restoring_Items)
