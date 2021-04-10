@@ -128,14 +128,44 @@ Edit [data/type_effects.asm](../blob/master/data/type_effects.asm):
          ...
         db ICE,DRAGON,20
 	db DRAGON,DRAGON,20
-+       db DARK,GHOST,20
-+       db DARK,PSYCHIC,20
-+       db DARK,DARK,05
-+       db DARK,FIGHTING,05
-+       db GHOST,DARK,05
-+       db BUG,DARK,20
 +       db FIGHTING,DARK,20
 +       db PSYCHIC,DARK,00
++       db BUG,DARK,20
++       db GHOST,DARK,05
++       db DARK,FIGHTING,05
++       db DARK,PSYCHIC,20
++       db DARK,GHOST,20
++       db DARK,DARK,05
++       db DARK,FAIRY,05
++       db NORMAL,STEEL,05
++       db FIRE,STEEL,05
++       db GRASS,STEEL,05
++       db ICE,STEEL,05
++       db FIGHTING,STEEL,20
++       db POISON,STEEL,00
++       db GROUND,STEEL,20
++       db FLYING,STEEL,05
++       db PSYCHIC,STEEL,05
++       db BUG,STEEL,05
++       db ROCK,STEEL,05
++       db DRAGON,STEEL,05
++       db STEEL,FIRE,05
++       db STEEL,WATER,05
++       db STEEL,ELECTRIC,05
++       db STEEL,ICE,20
++       db STEEL,ROCK,20
++       db STEEL,STEEL,05
++       db STEEL,FAIRY,20
++       db FIGHTING,FAIRY,05
++       db POISON,FAIRY,20
++       db BUG,FAIRY,05
++       db DRAGON,FAIRY,00
++       db FAIRY,FIRE,05
++       db FAIRY,FIGHTING,20
++       db FAIRY,POISON,05
++       db FAIRY,DRAGON,20
++       db FAIRY,DARK,20
++       db FAIRY,STEEL,05
         db $ff
 ```
 ## 4. Update Pokemon Types
