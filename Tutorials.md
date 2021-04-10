@@ -18,4 +18,4 @@ Here's all we have so far:
 
 ## How to edit the...
 - [Health Items (Potion, Soda Pop, Etc…)](HP-Restoring-Items)
-- [Attack Type (Physical and Special)](Physical-and-Special-Type)
+- [Attack Damage Type (Physical and Special)](Physical-and-Special-Type)
