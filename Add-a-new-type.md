@@ -246,7 +246,9 @@ Edit the following in [data/baseStats/](../blob/master/data/baseStats/):
 ```
 
 ## 5. Update the move types
-Luckily, one move in Gen I did get retrofitted to be Dark type in Gen II onwards. That move is Bite. So, edit the type column in [data/moves.asm](../blob/master/data/moves.asm):
+Luckily, one move in Gen I did get retrofitted to be Dark type in Gen II onwards. 
+Let's change the moves KARATE_CHOP, GUST, and BITE. 
+So, edit the type column in [data/moves.asm](../blob/master/data/moves.asm):
 ```diff
  Moves:
  ; Characteristics of each move.
@@ -260,16 +262,25 @@ Luckily, one move in Gen I did get retrofitted to be Dark type in Gen II onwards
 	 db \6 ; pp
  endm
 
-	 move POUND,        NO_ADDITIONAL_EFFECT,        40, NORMAL,   100, 35
- MoveEnd:
- ...
- 	move PIN_MISSILE,  TWO_TO_FIVE_ATTACKS_EFFECT,  14, BUG,       85, 20
+	move POUND,        NO_ADDITIONAL_EFFECT,        40, NORMAL,   100, 35
+MoveEnd:
++       move KARATE_CHOP,  NO_ADDITIONAL_EFFECT,        50, FIGHTING,   100, 25
+-       move KARATE_CHOP,  NO_ADDITIONAL_EFFECT,        50, NORMAL,   100, 25
+	move DOUBLESLAP,   TWO_TO_FIVE_ATTACKS_EFFECT,  15, NORMAL,    85, 10
+        ...
+	move CUT,          NO_ADDITIONAL_EFFECT,        50, NORMAL,    95, 30
++       move GUST,         NO_ADDITIONAL_EFFECT,        40, FLYING,   100, 35
+-       move GUST,         NO_ADDITIONAL_EFFECT,        40, NORMAL,   100, 35
+	move WING_ATTACK,  NO_ADDITIONAL_EFFECT,        35, FLYING,   100, 35
+        ...
 	move LEER,         DEFENSE_DOWN1_EFFECT,         0, NORMAL,   100, 30
-+	move BITE,         FLINCH_SIDE_EFFECT1,         60, DARK,     100, 25
--	move BITE,         FLINCH_SIDE_EFFECT1,         60, NORMAL,   100, 25
++       move BITE,         FLINCH_SIDE_EFFECT1,         60, DARK,   100, 25
+-       move BITE,         FLINCH_SIDE_EFFECT1,         60, NORMAL,   100, 25
+	move GROWL,        ATTACK_DOWN1_EFFECT,          0, NORMAL,   100, 40
         ...
  	move STRUGGLE,     RECOIL_EFFECT,               50, NORMAL,   100, 10
 ```
 
-As of now, we have added all that is needed for the Dark type to function. I'd recommend adding some Dark-type Pokemon and moves in order to truly create a polished Dark type.
+As of now, we have added all that is needed for the Dark type to function. 
+I'd recommend adding some Dark-type Pokemon and moves in order to truly create a polished Dark type.
 For adding the Steel and Fairy types, the same steps are done as above, but instead of what changes you made above, you would make the changes that apply to your type. 
