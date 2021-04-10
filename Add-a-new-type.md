@@ -1,4 +1,5 @@
-This tutorial is for how to add new types for Pokemon or moves. As an example, we'll be adding the Dark type first introduced in Generation II.
+This tutorial is for how to add new types for Pokemon or moves. 
+For this example, we'll be adding the Dark, Steel, and Fairy type to this hack.
 
 ## Contents
 - [Define a type constant](#1-define-a-type-constant)
@@ -9,7 +10,8 @@ This tutorial is for how to add new types for Pokemon or moves. As an example, w
 
 ## 1. Define a type constant
 
-Gen I was before the Physical/Special split, so any types with an index number less than $14 are physical, and anything greater than or equal to it is special. Dark type was classified as a special type in Gen II and III, so we'll include Dark type as Type $1B.
+Gen I was before the Physical/Special split, so any types with an index number less than $14 are physical, and anything greater than or equal to it is special. 
+Let's include Dark type as Type $1B, Steel type as Type $1C, and Fairy type as Type $1D.
 
 Note that with Physical/Special Split, placement in the list won't matter.
 
@@ -33,6 +35,8 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
  ICE      EQU $19
  DRAGON   EQU $1A
 +DARK     EQU $1B
++STEEL    EQU $1C
++FAIRY    EQU $1D
   TYPES_END EQU const_value
 ```
 
