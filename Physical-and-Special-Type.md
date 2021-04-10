@@ -51,8 +51,7 @@ While making GHOST type Special.
 -DRAGON   EQU $1A
 ```
 
-Now lets add DARK and STEEL type as Physical 
-And also add FAIRY type as Special. 
+Now lets add DARK and STEEL type as Physical and also add FAIRY type as Special. 
 
 ```diff
  ; Elemental types
