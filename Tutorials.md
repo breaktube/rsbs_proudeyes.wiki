@@ -16,4 +16,4 @@ Here's all we have so far:
 - [Type (Dark/Steel/Fairy)](Add-a-new-Type)
 
 ## How to edit the...
-- [Potions](HP_Restoring_Items)
+- [Potion, Soda Pop, etc...](HP_Restoring_Items)
