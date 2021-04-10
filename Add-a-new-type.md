@@ -41,7 +41,13 @@ Edit [constants/type_constants.asm](../blob/master/constants/type_constants.asm)
 ```
 
 ## 2. Give the type a name
-
+In this sections we will add all three as 
+dw .Dark 
+.Dark:     db "DARK@"
+dw .Steel 
+.Steel:     db "STEEL@"
+dw .Fairy 
+.Fairy:     db "FAIRY@"
 Edit [text/type_names.asm](../blob/master/text/type_names.asm):
 
 ```diff
@@ -77,6 +83,8 @@ TypeNames:
  	 dw .Ice
  	 dw .Dragon
 +        dw .Dark
++        dw .Steel
++        dw .Fairy
 
  .Normal:   db "NORMAL@"
  .Fighting: db "FIGHTING@"
@@ -95,6 +103,8 @@ TypeNames:
  .Ghost:    db "GHOST@"
  .Dragon:   db "DRAGON@"
 +.Dark:     db "DARK@"
++.Steel:    db "STEEL@"
++.Fairy:    db "FAIRY@"
 ```
 Repeat this for any move.
 Make sure the top pointer table is in the same order as the move IDs.
