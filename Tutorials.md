@@ -15,6 +15,7 @@ Here's all we have so far:
 
 ## How to add a new...
 - [Type (Dark/Steel/Fairy)](Add-a-new-Type)
+- [Move (Priority)](Priority-Move)
 
 ## How to edit the...
 - [Health Items (Potion, Soda Pop, Etc…)](HP-Restoring-Items)
