@@ -77,15 +77,15 @@ Next, we will put the text name that will be displayed. Go to [text/move_names.a
 Now for the easy part. Go to [data/moves.asm](../blob/master/data/moves.asm), which should have the **Moves:** label. You will see a set of data dedicated to moves and their attributes. Now, as Heart Stamp is effectively a variation of Bite, let's find QUICK_ATTACK's data and copy that. Search for QUICK_ATTACK, or just copy this:
 
 ```
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, NORMAL,   100, 30
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,      40, NORMAL,   100, 30
 ```
 And paste it at the end of the move data, but change each to their correct type, like so:
 ```
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, WATER,    100, 30 ; AQUA JET     (Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, STEEL,    100, 30 ; BULLET PUNCH (Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, ICE,      100, 30 ; ICE SHARD    (Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, FIGHTING, 100, 30 ; MACH PUNCH   (Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, GHOST,    100, 30 ; SHADOW SNEAK (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,      40, WATER,    100, 30 ; AQUA JET    (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,      40, STEEL,    100, 30 ; BULLET PUNCH(Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,      40, ICE,      100, 30 ; ICE SHARD   (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,      40, FIGHTING, 100, 30 ; MACH PUNCH  (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,      40, GHOST,    100, 30 ; SHADOW SNEAK(Uses QUICK_ATTACK animation)
 ```
 
 Don't worry about "move QUICK_ATTACK". All this means is that it uses QUICK_ATTACK's animation. As I said, moves and animations use the same constants. If you don't like this animation, replace QUICK_ATTACK with another move constant that is more suitable. With that, our move is officially in the game. Now we just need to add it to a moveset and put it in action.
