@@ -1,7 +1,7 @@
-This tutorial is for how to add new moves to the game. This is a relatively simple copy/paste job that should give you a basic idea of how move data is used in the game, and as such, we won't be making any new animations here. Also, if you want to have more than 255 moves in your hack, you will need to extend the move index to 2 bytes, which will also not be covered here. For this example, we'll be adding Heart Stamp, a move introduced in Generation V, as it is, more or less, a clone of Bite.
+This tutorial is for how to add new priority moves to the game. If you want to have more than 255 moves in your hack, you will need to extend the move index to 2 bytes, which will also not be covered here. For this example, we'll be adding moves similar to QUICK_ATTACK.
 
-**DISCLAIMER:** Always backup your disassembly before editing anything. Neither I (RetroKoH), or anyone in the community, are responsible for anything going awry. Always take care and be sure to report any issues or ask any questions if you are unsure.
-**ALSO:** This guide assumes you are using the latest build of pokered. Older versions may have Labels and/or data in other files or folders. When in doubt, search through your disassembly or ask for help.
+**DISCLAIMER:** Always backup your disassembly before editing anything. I, or anyone in the community, is not responsible for anything going awry. Always take care and be sure to report any issues or ask any questions if you are unsure.
+**ALSO:** This guide assumes you are using the latest build of redstarbluestar. Older versions may have Labels and/or data in other files or folders. When in doubt, search through your disassembly or ask for help.
 
 ## Contents
 - [Define a move constant](#1-define-a-move-constant)
@@ -48,35 +48,47 @@ This allows all following constants such as SHOWPIC_ANIM to retain their value, 
     const SLASH        ; a3
     const SUBSTITUTE   ; a4
     const STRUGGLE     ; a5
-    const HEART_STAMP  ; a6 ; New move
+    const AQUA_JET     ; a6 ; New move
+    const BULLET_PUNCH ; a7 ; New move
+    const ICE_SHARD    ; a8 ; New move
+    const MACH_PUNCH   ; a9 ; New move
+    const SHADOW_SNEAK ; aa ; New move
 ```
 
 ## 2. Give the move a name
 
-Next, we will put the text name that will be displayed. Go to [data/moves/names.asm](../blob/master/data/moves/names.asm), which should have the **MoveNames::** label, and add this:
+Next, we will put the text name that will be displayed. Go to [text/move_names.asm](../blob/master/text/move_names.asm), which should have the **MoveNames::** label, and add this:
 
 ```diff
     db "SLASH@"
     db "SUBSTITUTE@"
     db "STRUGGLE@"
-    db "HEART STAMP@" ; Add this
+    db "AQUA JET@"     ; Add this
+    db "BULLET PUNCH@" ; Add this
+    db "ICE SHARD@"    ; Add this
+    db "MACH PUNCH@"   ; Add this
+    db "SHADOW SNEAK@" ; Add this
 ```
 
 "HEART STAMP" is 11 characters long. As a rule of thumb, try not to exceed 12 characters (e.g. "SELFDESTRUCT"). I may be wrong but I believe 12 is the limit that will fit on screen w/o causing glitches.
 
 ## 3. Add move data
 
-Now for the easy part. Go to [data/moves/moves.asm](../blob/master/data/moves/moves.asm), which should have the **Moves:** label. You will see a set of data dedicated to moves and their attributes. Now, as Heart Stamp is effectively a variation of Bite, let's find BITE's data and copy that. Search for BITE, or just copy this:
+Now for the easy part. Go to [data/moves.asm](../blob/master/data/moves.asm), which should have the **Moves:** label. You will see a set of data dedicated to moves and their attributes. Now, as Heart Stamp is effectively a variation of Bite, let's find QUICK_ATTACK's data and copy that. Search for QUICK_ATTACK, or just copy this:
 
 ```
-    move BITE,         FLINCH_SIDE_EFFECT1,         60, NORMAL,   100, 25
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, NORMAL,   100, 30
 ```
-And paste it at the end of the move data, but change the NORMAL to PSYCHIC, like so:
+And paste it at the end of the move data, but change each to their correct type, like so:
 ```
-    move BITE,         FLINCH_SIDE_EFFECT1,         60, PSYCHIC,   100, 25 ; Heart Stamp (Uses BITE animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, WATER,    100, 30 ; AQUA JET     (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, STEEL,    100, 30 ; BULLET PUNCH (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, ICE,      100, 30 ; ICE SHARD    (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, FIGHTING, 100, 30 ; MACH PUNCH   (Uses QUICK_ATTACK animation)
+    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,        40, GHOST,    100, 30 ; SHADOW SNEAK (Uses QUICK_ATTACK animation)
 ```
 
-Don't worry about "move BITE". All this means is that it uses BITE's animation. As I said, moves and animations use the same constants. If you don't like this animation, replace BITE with another move constant that is more suitable. With that, our move is officially in the game. Now we just need to add it to a moveset and put it in action.
+Don't worry about "move QUICK_ATTACK". All this means is that it uses QUICK_ATTACK's animation. As I said, moves and animations use the same constants. If you don't like this animation, replace QUICK_ATTACK with another move constant that is more suitable. With that, our move is officially in the game. Now we just need to add it to a moveset and put it in action.
 
 ## 4. Add to movesets
 
