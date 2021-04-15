@@ -195,17 +195,17 @@ Next, we will navigate here [engine/battle/core.asm](../blob/a75bb3c8fe8d0b58170
  .noLinkBattle
 	ld a, [wPlayerSelectedMove]
 -	cp QUICK_ATTACK
-+	cp IsPriorityMove
++	call IsPriorityMove
 	jr nz, .playerDidNotUseQuickAttack
 	ld a, [wEnemySelectedMove]
 -	cp QUICK_ATTACK
-+	cp IsPriorityMove
++	call IsPriorityMove
 	jr z, .compareSpeed  ; if both used Quick Attack
 	jp .playerMovesFirst ; if player used Quick Attack and enemy didn't
  .playerDidNotUseQuickAttack
 	ld a, [wEnemySelectedMove]
 -	cp QUICK_ATTACK
-+	cp IsPriorityMove
++	call IsPriorityMove
 	jr z, .enemyMovesFirst ; if enemy used Quick Attack and player didn't
 	ld a, [wPlayerSelectedMove]
 	cp COUNTER
