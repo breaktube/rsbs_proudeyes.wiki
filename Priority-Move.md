@@ -124,7 +124,7 @@ SlidePlayerAndEnemySilhouettesOnScreen:
 	call LoadPlayerBackPic
 ...
 ```
-Or you can use this one :  
+Second formula that can be used :  
 
 ```diff
 ...
@@ -164,35 +164,67 @@ SlidePlayerAndEnemySilhouettesOnScreen:
 ...
 ```
 
+Next, we will navigate here [engine/battle/core.asm](blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L470) and replace "QUICK_ATTACK" with "IsPriorityMove" : 
+
+```diff
+...
+.noLinkBattle
+	ld a, [wPlayerSelectedMove]
+	cp +IsPriorityMove
+	jr nz, .playerDidNotUseQuickAttack
+	ld a, [wEnemySelectedMove]
+	cp +IsPriorityMove
+	jr z, .compareSpeed  ; if both used Quick Attack
+	jp .playerMovesFirst ; if player used Quick Attack and enemy didn't
+.playerDidNotUseQuickAttack
+	ld a, [wEnemySelectedMove]
+	cp +IsPriorityMove
+	jr z, .enemyMovesFirst ; if enemy used Quick Attack and player didn't
+	ld a, [wPlayerSelectedMove]
+	cp COUNTER
+	jr nz, .playerDidNotUseCounter
+	ld a, [wEnemySelectedMove]
+	cp COUNTER
+	jr z, .compareSpeed ; if both used Counter
+	jr .enemyMovesFirst ; if player used Counter and enemy didn't
+...
+```
 
 
 ## 5. Add to movesets
 
-There are multiple ways we can implement the move into the game. For now, I'm going to show you the most simple and easy methods, so that you can see your move in action right away. First, let's set our new move as a starter's first move so we can test it immediately. I am a sucker for Water-type starters, so I'll be using Squirtle. Go to [data/pokemon/base_stats/squirtle.asm](../blob/master/data/pokemon/base_stats/squirtle.asm) and add the move like so:
+There are multiple ways we can implement the move into the game. For now, I'm going to show you the most simple and easy methods, so that you can see your move in action right away. First, let's set our new move as a starter's first move so we can test it immediately. I am a sucker for Water-type starters, so I'll be using Squirtle. Go to [data/baseStats/squirtle.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/baseStats/squirtle.asm#L14) and add the move like so:
 
 ```diff
-db TACKLE, TAIL_WHIP, HEART_STAMP, NO_MOVE ; level 1 learnset
+...
+ ; attacks known at lvl 0
+ db TACKLE
+ db TAIL_WHIP
++db AQUA_JET
+ db 0
+...
 ```
 
-When you start a new game, your Squirtle (or whichever inferior starter you chose) will have the new move right away, and it should work sufficiently. With that, let's go ahead and add it to Jynx, since it is actually Jynx's move. Go to [data/pokemon/evos_moves.asm](../blob/master/data/pokemon/evos_moves.asm), search for **JynxEvosMoves:**, and add the move like so:
+When you start a new game, your Squirtle (or whichever inferior starter you chose) will have the new move right away, and it should work sufficiently. With that, let's go ahead and add it to Kabuto, since it is actually Kabuto's move. Go to [data/evos_moves.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/evos_moves.asm#L1142), search for **KabutoEvosMoves:**, and add the move like so:
 
 ```diff
-JynxEvosMoves:
-; Evolutions
+...
+ KabutoEvosMoves:
+ ; Evolutions
+ 	db EV_LEVEL, 40, KABUTOPS
+ 	db 0
+ ; Learnset
+ 	db 34, ABSORB
++	db 35, AQUA_JET
+	db 39, SLASH
+	db 44, LEER
+	db 49, HYDRO_PUMP
 	db 0
-; Learnset
-	db 18, LICK
-	db 23, DOUBLESLAP
-	db 31, ICE_PUNCH
-	db 35, HEART_STAMP ; Why not? You can place it wherever you want
-	db 39, BODY_SLAM
-	db 47, THRASH
-	db 58, BLIZZARD
-	db 0
+...
 ```
 
-This allows Jynx to learn the move at Level 35. You can modify this as you see fit, but follow two rules:
-1. Keep the levels in order. Meaning that if you change HEART_STAMP to be learnt at Level 9, place it at the top of the list, as 9 comes before the others.
+This allows Kabuto to learn the move at Level 35. You can modify this as you see fit, but follow two rules:
+1. Keep the levels in order. Meaning that if you change AQUA_JET to be learnt at Level 9, place it at the top of the list, as 9 comes before the others.
 2. Don't put two moves at the same level. It is possible to manipulate your engine to be able to allow for multiple moves at the same level. If you have implemented such a change, disregard this rule. Otherwise, adhere to it.
 
 There you have it! That's the simplest method for adding new moves to your ROM hack. Find me on the pret Discord server if you have any issues or if I've made any mistakes. Everything should be good to go though, and you're free to now add more moves as you see fit.
