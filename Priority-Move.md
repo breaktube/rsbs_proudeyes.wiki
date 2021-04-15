@@ -164,20 +164,23 @@ SlidePlayerAndEnemySilhouettesOnScreen:
 ...
 ```
 
-Next, we will navigate here [engine/battle/core.asm](blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L470) and replace "QUICK_ATTACK" with "IsPriorityMove" : 
+Next, we will navigate here [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L470) and replace "QUICK_ATTACK" with "IsPriorityMove" : 
 
 ```diff
 ...
  .noLinkBattle
 	ld a, [wPlayerSelectedMove]
+-	cp QUICK_ATTACK
 +	cp IsPriorityMove
 	jr nz, .playerDidNotUseQuickAttack
 	ld a, [wEnemySelectedMove]
+-	cp QUICK_ATTACK
 +	cp IsPriorityMove
 	jr z, .compareSpeed  ; if both used Quick Attack
 	jp .playerMovesFirst ; if player used Quick Attack and enemy didn't
  .playerDidNotUseQuickAttack
 	ld a, [wEnemySelectedMove]
+-	cp QUICK_ATTACK
 +	cp IsPriorityMove
 	jr z, .enemyMovesFirst ; if enemy used Quick Attack and player didn't
 	ld a, [wPlayerSelectedMove]
@@ -200,6 +203,7 @@ There are multiple ways we can implement the move into the game. For now, I'm go
  ; attacks known at lvl 0
  db TACKLE
  db TAIL_WHIP
+-db 0
 +db AQUA_JET
  db 0
 ...
