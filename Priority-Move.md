@@ -1,6 +1,6 @@
 This tutorial is for how to add new priority moves to the game.  
 If you want to have more than 255 moves in your hack, you will need to extend the move index to 2 bytes, which will also not be covered here.  
-For this example, we'll be adding moves similar to 'QUICK_ATTACK'.
+For this example, we'll be adding moves similar to `QUICK_ATTACK`.
 
 **DISCLAIMER:** Always backup your disassembly before editing anything.  
 I, or anyone in the community, is not responsible for anything going awry.  
@@ -53,9 +53,9 @@ const_value = STRUGGLE + 1  ; remaining animations constants start after STRUGGL
     const SHOWPIC_ANIM
 ```
 
-This allows all following constants such as 'SHOWPIC_ANIM' to retain their value, while allowing us to add more moves.  
-Bear in mind that 'STRUGGLE' needs to remain at its current index, so all new moves **SHOULD** follow 'STRUGGLE'.  
-You CAN put new moves before 'STRUGGLE', providing you remove an existing move to offset what you add. With that out of the way, add this:
+This allows all following constants such as `SHOWPIC_ANIM` to retain their value, while allowing us to add more moves.  
+Bear in mind that `STRUGGLE` needs to remain at its current index, so all new moves **SHOULD** follow `STRUGGLE`.  
+You CAN put new moves before `STRUGGLE`, providing you remove an existing move to offset what you add. With that out of the way, add this:
 
 ```diff
     const SLASH        ; a3
@@ -84,8 +84,8 @@ Go to [text/move_names.asm](../blob/master/text/move_names.asm), which should ha
     db "SHADOW SNEAK@" ; Add this
 ```
 
-'BULLET PUNCH' is 12 characters long.  
-As a rule of thumb, try not to exceed 12 characters (e.g. 'SELFDESTRUCT').  
+`BULLET PUNCH` is 12 characters long.  
+As a rule of thumb, try not to exceed 12 characters (e.g. `SELFDESTRUCT` or `SHADOW SNEAK`).  
 I may be wrong but I believe 12 is the limit that will fit on screen w/o causing glitches.
 
 ## 3. Add move data
@@ -93,8 +93,8 @@ I may be wrong but I believe 12 is the limit that will fit on screen w/o causing
 Now for the easy part.  
 Go to [data/moves.asm](../blob/master/data/moves.asm), which should have the **Moves:** label.  
 You will see a set of data dedicated to moves and their attributes.  
-Now, as 'AQUA JET' is effectively a variation of 'QUICK_ATTACK', let's find QUICK_ATTACK's data and copy that.  
-Search for QUICK_ATTACK, or just copy this:
+Now, as `AQUA JET` is effectively a variation of `QUICK_ATTACK`, let's find QUICK_ATTACK's data and copy that.  
+Search for `QUICK_ATTACK`, or just copy this:
 
 ```diff
     move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, NORMAL,   100, 30
@@ -108,10 +108,10 @@ And paste it at the end of the move data, but change each to their correct type,
     move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, GHOST,    100, 30 ; SHADOW SNEAK(Uses QUICK_ATTACK animation)
 ```
 
-Don't worry about 'move QUICK_ATTACK'.  
+Don't worry about `move QUICK_ATTACK`.  
 All this means is that it uses QUICK_ATTACK's animation.  
 As I said, moves and animations use the same constants.  
-If you don't like this animation, replace 'QUICK_ATTACK' with another move constant that is more suitable.  
+If you don't like this animation, replace `QUICK_ATTACK` with another move constant that is more suitable.  
 With that, our move is officially in the game.  
 Now we just need to add it to a moveset and put it in action.
 
@@ -188,7 +188,7 @@ SlidePlayerAndEnemySilhouettesOnScreen:
 ...
 ```
 
-Next, we will navigate here [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L470) and replace 'QUICK_ATTACK' with 'IsPriorityMove' : 
+Next, we will navigate here [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L470) and replace `QUICK_ATTACK` with `IsPriorityMove` : 
 
 ```diff
 ...
@@ -222,7 +222,7 @@ Next, we will navigate here [engine/battle/core.asm](../blob/a75bb3c8fe8d0b58170
 
 There are multiple ways we can implement the move into the game.  
 For now, I'm going to show you the most simple and easy methods, so that you can see your move in action right away.  
-First, let's set our new move as a starter's first move so we can test it immediately. I am a sucker for Water-type starters, so I'll be using 'Squirtle'.  
+First, let's set our new move as a starter's first move so we can test it immediately. I am a sucker for Water-type starters, so I'll be using `Squirtle`.  
 Go to [data/baseStats/squirtle.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/baseStats/squirtle.asm#L14) and add the move like so:
 
 ```diff
@@ -236,8 +236,8 @@ Go to [data/baseStats/squirtle.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181
 ...
 ```
 
-When you start a new game, your 'Squirtle' (or whichever inferior starter you chose) will have the new move right away, and it should work sufficiently.  
-With that, let's go ahead and add it to 'Kabuto', since it is actually Kabuto's move. Go to [data/evos_moves.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/evos_moves.asm#L1142), search for **KabutoEvosMoves:**, and add the move like so:
+When you start a new game, your `Squirtle` (or whichever inferior starter you chose) will have the new move right away, and it should work sufficiently.  
+With that, let's go ahead and add it to `Kabuto`, since it is actually Kabuto's move. Go to [data/evos_moves.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/evos_moves.asm#L1142), search for **KabutoEvosMoves:**, and add the move like so:
 
 ```diff
 ...
@@ -255,8 +255,8 @@ With that, let's go ahead and add it to 'Kabuto', since it is actually Kabuto's 
 ...
 ```
 
-This allows 'Kabuto' to learn the move at Level 35. You can modify this as you see fit, but follow two rules:
-1. Keep the levels in order. Meaning that if you change 'AQUA_JET' to be learnt at Level 9, place it at the top of the list, as 9 comes before the others.
+This allows `Kabuto` to learn the move at Level 35. You can modify this as you see fit, but follow two rules:
+1. Keep the levels in order. Meaning that if you change `AQUA_JET` to be learnt at Level 9, place it at the top of the list, as 9 comes before the others.
 2. Don't put two moves at the same level. It is possible to manipulate your engine to be able to allow for multiple moves at the same level. If you have implemented such a change, disregard this rule. Otherwise, adhere to it.
 
 There you have it! That's the simplest method for adding new moves to your ROM hack. Find me on the pret Discord server if you have any issues or if I've made any mistakes. Everything should be good to go though, and you're free to now add more moves as you see fit.
