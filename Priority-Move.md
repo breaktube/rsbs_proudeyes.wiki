@@ -7,7 +7,8 @@ This tutorial is for how to add new priority moves to the game. If you want to h
 - [Define a move constant](#1-define-a-move-constant)
 - [Give the move a name](#2-give-the-move-a-name)
 - [Add move data](#3-add-move-data)
-- [Add to movesets](#4-add-to-movesets)
+- [Give move priority](#4-give-move-priority)
+- [Add to movesets](#5-add-to-movesets)
 
 ## 1. Define a move constant
 
@@ -76,11 +77,11 @@ Next, we will put the text name that will be displayed. Go to [text/move_names.a
 
 Now for the easy part. Go to [data/moves.asm](../blob/master/data/moves.asm), which should have the **Moves:** label. You will see a set of data dedicated to moves and their attributes. Now, as Heart Stamp is effectively a variation of Bite, let's find QUICK_ATTACK's data and copy that. Search for QUICK_ATTACK, or just copy this:
 
-```
+```diff
     move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, NORMAL,   100, 30
 ```
 And paste it at the end of the move data, but change each to their correct type, like so:
-```
+```diff
     move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, WATER,    100, 30 ; AQUA JET    (Uses QUICK_ATTACK animation)
     move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, STEEL,    100, 30 ; BULLET PUNCH(Uses QUICK_ATTACK animation)
     move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, ICE,      100, 30 ; ICE SHARD   (Uses QUICK_ATTACK animation)
@@ -90,7 +91,82 @@ And paste it at the end of the move data, but change each to their correct type,
 
 Don't worry about "move QUICK_ATTACK". All this means is that it uses QUICK_ATTACK's animation. As I said, moves and animations use the same constants. If you don't like this animation, replace QUICK_ATTACK with another move constant that is more suitable. With that, our move is officially in the game. Now we just need to add it to a moveset and put it in action.
 
-## 4. Add to movesets
+## 4. Give move priority
+
+Here is the tricky part...navigate to [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L98)  
+And here you can chose one of the following formulas : 
+ 
+```diff
+...
+ SpecialEffectsCont:
+ ; damaging moves whose effect is executed prior to damage calculation
+ 	db THRASH_PETAL_DANCE_EFFECT
+ 	db TRAPPING_EFFECT
+	db -1
+
++IsPriorityMove:
++  ; a - move idx
++  ; returns: flags z if is priority move, nz otherwise
++  cp QUICK_ATTACK
++  ret z
++  cp AQUA_JET
++  ret z
++  cp BULLET_PUNCH
++  ret z
++  cp ICE_SHARD
++  ret z
++  cp MACH_PUNCH
++  ret z
++  cp SHADOW_SNEAK
++  ret
+
+SlidePlayerAndEnemySilhouettesOnScreen:
+	call LoadPlayerBackPic
+...
+```
+Or you can use this one :  
+
+```diff
+...
+ SpecialEffectsCont:
+ ; damaging moves whose effect is executed prior to damage calculation
+ 	db THRASH_PETAL_DANCE_EFFECT
+ 	db TRAPPING_EFFECT
+	db -1
+
++IsPriorityMove:
++  ; clobbers b, hl
++  ; a: move idx
++  ; returns: flags c if not found, nc else
++  ld b, a
++  ld hl, .moveArray
++.loop
++  ld a, [hli]
++  and a
++  jr z, .done
++  cp b
++  jr nz, .loop
++  ret
++.done
++  scf
++  ret
++.moveArray:
++  db QUICK_ATTACK
++  db AQUA_JET
++  db BULLET_PUNCH
++  db ICE_SHARD
++  db MACH_PUNCH
++  db SHADOW_SNEAK
++  db 0 ; terminator
+
+SlidePlayerAndEnemySilhouettesOnScreen:
+	call LoadPlayerBackPic
+...
+```
+
+
+
+## 5. Add to movesets
 
 There are multiple ways we can implement the move into the game. For now, I'm going to show you the most simple and easy methods, so that you can see your move in action right away. First, let's set our new move as a starter's first move so we can test it immediately. I am a sucker for Water-type starters, so I'll be using Squirtle. Go to [data/pokemon/base_stats/squirtle.asm](../blob/master/data/pokemon/base_stats/squirtle.asm) and add the move like so:
 
