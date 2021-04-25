@@ -1,6 +1,6 @@
 This tutorial is for how to add new priority moves to the game.  
 If you want to have more than 255 moves in your hack, you will need to extend the move index to 2 bytes, which will also not be covered here.  
-For this example, we'll be adding moves similar to `QUICK_ATTACK`.
+For this example, we'll be adding moves similar to `KARATE_CHOP`, `RAZOR_LEAF`, `CRABHAMMER`, and `SLASH`.
 
 **DISCLAIMER:** Always backup your disassembly before editing anything.  
 I, or anyone in the community, is not responsible for anything going awry.  
@@ -13,7 +13,7 @@ When in doubt, search through your disassembly or ask for help.
 - [Define a move constant](#1-define-a-move-constant)
 - [Give the move a name](#2-give-the-move-a-name)
 - [Add move data](#3-add-move-data)
-- [Give move priority](#4-give-move-priority)
+- [Give move high critical](#4-give-move-high-critical)
 - [Add to movesets](#5-add-to-movesets)
 
 ## 1. Define a move constant
@@ -61,11 +61,16 @@ You CAN put new moves before `STRUGGLE`, providing you remove an existing move t
     const SLASH        ; a3
     const SUBSTITUTE   ; a4
     const STRUGGLE     ; a5
-    const AQUA_JET     ; a6 ; New move
-    const BULLET_PUNCH ; a7 ; New move
-    const ICE_SHARD    ; a8 ; New move
-    const MACH_PUNCH   ; a9 ; New move
-    const SHADOW_SNEAK ; aa ; New move
+    const POISON_TAIL  ; a6 ; New move
+    const AIR_CUTTER   ; a7 ; New move
+    const NIGHT_SLASH  ; a8 ; New move
+    const SHADOW_CLAW  ; a9 ; New move
+    const PSYCHO_CUT   ; aa ; New move
+    const DRILL_RUN    ; ab ; New move
+    const STONE_EDGE   ; ac ; New move
+    const CROSS_CHOP   ; ad ; New move
+    const LEAF_BLADE   ; ae ; New move
+    const BLAZE_KICK   ; af ; New move
 ```
 
 ## 2. Give the move a name
@@ -77,15 +82,20 @@ Go to [text/move_names.asm](../blob/master/text/move_names.asm), which should ha
     db "SLASH@"
     db "SUBSTITUTE@"
     db "STRUGGLE@"
-    db "AQUA JET@"     ; Add this
-    db "BULLET PUNCH@" ; Add this
-    db "ICE SHARD@"    ; Add this
-    db "MACH PUNCH@"   ; Add this
-    db "SHADOW SNEAK@" ; Add this
+    db "POISON TAIL@" ; Add this
+    db "AIR CUTTER@"  ; Add this
+    db "NIGHT SLASH@" ; Add this
+    db "SHADOW CLAW@" ; Add this
+    db "PSYCHO CUT@"  ; Add this
+    db "DRILL RUN@"   ; Add this
+    db "STONE EDGE@"  ; Add this
+    db "CROSS CHOP@"  ; Add this
+    db "LEAF BLADE@"  ; Add this
+    db "BLAZE KICK@"  ; Add this
 ```
 
-`BULLET PUNCH` is 12 characters long.  
-As a rule of thumb, try not to exceed 12 characters (e.g. `SELFDESTRUCT` or `SHADOW SNEAK`).  
+`POISON TAIL` is 11 characters long.  
+As a rule of thumb, try not to exceed 12 characters (e.g. `SELFDESTRUCT`).  
 I may be wrong but I believe 12 is the limit that will fit on screen w/o causing glitches.
 
 ## 3. Add move data
@@ -93,129 +103,86 @@ I may be wrong but I believe 12 is the limit that will fit on screen w/o causing
 Now for the easy part.  
 Go to [data/moves.asm](../blob/master/data/moves.asm), which should have the **Moves:** label.  
 You will see a set of data dedicated to moves and their attributes.  
-Now, as `AQUA JET` is effectively a variation of `QUICK_ATTACK`, let's find QUICK_ATTACK's data and copy that.  
-Search for `QUICK_ATTACK`, or just copy this:
+Now, as `AIR CUTTER` is effectively a variation of `RAZOR_LEAF`, let's find RAZOR_LEAF's data and copy that.  
+Search for `RAZOR_LEAF`, or just copy this:
 
 ```diff
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, NORMAL,   100, 30
+    move RAZOR_LEAF,   NO_ADDITIONAL_EFFECT,    55, GRASS,     95, 25
 ```
 And paste it at the end of the move data, but change each to their correct type, like so:
 ```diff
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, WATER,    100, 30 ; AQUA JET    (Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, STEEL,    100, 30 ; BULLET PUNCH(Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, ICE,      100, 30 ; ICE SHARD   (Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, FIGHTING, 100, 30 ; MACH PUNCH  (Uses QUICK_ATTACK animation)
-    move QUICK_ATTACK, NO_ADDITIONAL_EFFECT,    40, GHOST,    100, 30 ; SHADOW SNEAK(Uses QUICK_ATTACK animation)
+    move RAZOR_LEAF,   NO_ADDITIONAL_EFFECT,    55, FLYING,    95, 25 ; AIR CUTTER  (Uses RAZOR_LEAF animation)
+    move RAZOR_LEAF,   NO_ADDITIONAL_EFFECT,    55, POISON,    95, 25 ; POISON TAIL (Uses RAZOR_LEAF animation)
 ```
 
-Don't worry about `move QUICK_ATTACK`.  
-All this means is that it uses QUICK_ATTACK's animation.  
+Don't worry about `move RAZOR_LEAF`.  
+All this means is that it uses RAZOR_LEAF's animation.  
 As I said, moves and animations use the same constants.  
-If you don't like this animation, replace `QUICK_ATTACK` with another move constant that is more suitable.  
-With that, our move is officially in the game.  
+If you don't like this animation, replace `RAZOR_LEAF` with another move constant that is more suitable.  
+
+
+
+Now, as `SHADOW CLAW` is effectively a variation of `SLASH`, let's find SLASH's data and copy that.  
+Search for `SLASH`, or just copy this:
+
+```diff
+    move SLASH,        NO_ADDITIONAL_EFFECT,    70, NORMAL,   100, 20
+```
+And paste it at the end of the move data, but change each to their correct type, like so:
+```diff
+    move SLASH,        NO_ADDITIONAL_EFFECT,    70, GHOST,    100, 20 ; SHADOW CLAW  (Uses SLASH animation)
+    move SLASH,        NO_ADDITIONAL_EFFECT,    70, PSYCHIC,  100, 20 ; PSYCHO CUT   (Uses SLASH animation)
+    move SLASH,        NO_ADDITIONAL_EFFECT,    70, DARK,     100, 20 ; NIGHT SLASH  (Uses SLASH animation)
+```
+
+Don't worry about `move SLASH`.  
+All this means is that it uses SLASH's animation.  
+As I said, moves and animations use the same constants.  
+If you don't like this animation, replace `SLASH` with another move constant that is more suitable.  
+
+
+
+
+Now, as `LEAF BLADE` is effectively a variation of `CRABHAMMER`, let's find CRABHAMMER's data and copy that.  
+Search for `CRABHAMMER`, or just copy this:
+
+```diff
+    move CRABHAMMER,   NO_ADDITIONAL_EFFECT,    90, WATER,     85, 10
+```
+And paste it at the end of the move data, but change each to their correct type, like so:
+```diff
+    move CRABHAMMER,   NO_ADDITIONAL_EFFECT,    90, GRASS,     85, 10 ; LEAF BLADE  (Uses CRABHAMMER animation)
+    move CRABHAMMER,   NO_ADDITIONAL_EFFECT,    90, GROUND,    85, 10 ; DRILL RUN   (Uses CRABHAMMER animation)
+    move CRABHAMMER,   NO_ADDITIONAL_EFFECT,    90, ROCK,      85, 10 ; STONE EDGE  (Uses CRABHAMMER animation)
+    move CRABHAMMER,   NO_ADDITIONAL_EFFECT,    90, FIGHTING,  85, 10 ; CROSS CHOP  (Uses CRABHAMMER animation)
+    move CRABHAMMER,   NO_ADDITIONAL_EFFECT,    90, FIRE,      85, 10 ; BLAZE KICK  (Uses CRABHAMMER animation)
+```
+
+Don't worry about `move CRABHAMMER`.  
+All this means is that it uses CRABHAMMER's animation.  
+As I said, moves and animations use the same constants.  
+If you don't like this animation, replace `CRABHAMMER` with another move constant that is more suitable.  
+
+With that, our moves are officially in the game.  
 Now we just need to add it to a moveset and put it in action.
 
-## 4. Give move priority
+## 4. Give move high critical
 
-Here is the tricky part...navigate to [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L98)  
+Here is the tricky part...navigate to [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L4822)  
 And here you can chose one of the following formulas : 
  
 ```diff
 ...
- SpecialEffectsCont:
- ; damaging moves whose effect is executed prior to damage calculation
- 	db THRASH_PETAL_DANCE_EFFECT
- 	db TRAPPING_EFFECT
-	db -1
-
-+IsPriorityMove:
-+  ; a - move idx
-+  ; returns: flags z if is priority move, nz otherwise
-+  cp QUICK_ATTACK
-+  ret z
-+  cp AQUA_JET
-+  ret z
-+  cp BULLET_PUNCH
-+  ret z
-+  cp ICE_SHARD
-+  ret z
-+  cp MACH_PUNCH
-+  ret z
-+  cp SHADOW_SNEAK
-+  ret
-
-SlidePlayerAndEnemySilhouettesOnScreen:
-	call LoadPlayerBackPic
-...
-```
-Second formula that can be used :  
-
-```diff
-...
- SpecialEffectsCont:
- ; damaging moves whose effect is executed prior to damage calculation
- 	db THRASH_PETAL_DANCE_EFFECT
- 	db TRAPPING_EFFECT
-	db -1
-
-+IsPriorityMove:
-+  ; clobbers b, hl
-+  ; a: move idx
-+  ; returns: flags c if not found, nc else
-+  ld b, a
-+  ld hl, .moveArray
-+.loop
-+  ld a, [hli]
-+  and a
-+  jr z, .done
-+  cp b
-+  jr nz, .loop
-+  ret
-+.done
-+  scf
-+  ret
-+.moveArray:
-+  db QUICK_ATTACK
-+  db AQUA_JET
-+  db BULLET_PUNCH
-+  db ICE_SHARD
-+  db MACH_PUNCH
-+  db SHADOW_SNEAK
-+  db 0 ; terminator
-
-SlidePlayerAndEnemySilhouettesOnScreen:
-	call LoadPlayerBackPic
+; high critical hit moves
+HighCriticalMoves:
+	db KARATE_CHOP
+	db RAZOR_LEAF
+	db CRABHAMMER
+	db SLASH
+	db $FF
 ...
 ```
 
-Next, we will navigate here [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L470) and replace `QUICK_ATTACK` with `IsPriorityMove` : 
-
-```diff
-...
- .noLinkBattle
-	ld a, [wPlayerSelectedMove]
--	cp QUICK_ATTACK
-+	call IsPriorityMove
-	jr nz, .playerDidNotUseQuickAttack
-	ld a, [wEnemySelectedMove]
--	cp QUICK_ATTACK
-+	call IsPriorityMove
-	jr z, .compareSpeed  ; if both used Quick Attack
-	jp .playerMovesFirst ; if player used Quick Attack and enemy didn't
- .playerDidNotUseQuickAttack
-	ld a, [wEnemySelectedMove]
--	cp QUICK_ATTACK
-+	call IsPriorityMove
-	jr z, .enemyMovesFirst ; if enemy used Quick Attack and player didn't
-	ld a, [wPlayerSelectedMove]
-	cp COUNTER
-	jr nz, .playerDidNotUseCounter
-	ld a, [wEnemySelectedMove]
-	cp COUNTER
-	jr z, .compareSpeed ; if both used Counter
-	jr .enemyMovesFirst ; if player used Counter and enemy didn't
-...
-```
 
 
 ## 5. Add to movesets
