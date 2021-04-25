@@ -168,8 +168,7 @@ Now we just need to add it to a moveset and put it in action.
 
 ## 4. Give move high critical
 
-Here is the tricky part...navigate to [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L4822)  
-And here you can chose one of the following formulas : 
+Here is the tricky part...navigate to [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L4822)  :
  
 ```diff
 ...
@@ -183,47 +182,84 @@ HighCriticalMoves:
 ...
 ```
 
+We can find all of the moves that have a higher critical hit chance. 
+Now, lets add our new higher critical hit moves to this list  :
 
+```diff
+...
+; high critical hit moves
+ HighCriticalMoves:
+ 	db KARATE_CHOP
+	db RAZOR_LEAF
+	db CRABHAMMER
+	db SLASH
++	db POISON_TAIL
++	db AIR_CUTTER
++	db NIGHT_SLASH
++	db SHADOW_CLAW
++	db PSYCHO_CUT
++	db DRILL_RUN
++	db STONE_EDGE
++	db CROSS_CHOP
++	db LEAF_BLADE
++	db BLAZE_KICK
+	db $FF
+...
+```
+
+There are also unused high critical hit data located here  [engine/battle/core.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/engine/battle/core.asm#L4747)  
+
+```diff
+...
+UnusedHighCriticalMoves:
+	db KARATE_CHOP
+	db RAZOR_LEAF
+	db CRABHAMMER
+	db SLASH
+	db $FF
+...
+```
 
 ## 5. Add to movesets
 
 There are multiple ways we can implement the move into the game.  
 For now, I'm going to show you the most simple and easy methods, so that you can see your move in action right away.  
-First, let's set our new move as a starter's first move so we can test it immediately. I am a sucker for Water-type starters, so I'll be using `Squirtle`.  
-Go to [data/baseStats/squirtle.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/baseStats/squirtle.asm#L14) and add the move like so:
+First, let's set our new move as a common PKMN's first move so we can test it immediately. I am a sucker for Flying-type PKMN, so I'll be using `PIDGEY`.  
+Go to [data/baseStats/pidgey.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/baseStats/pidgey.asm#L14) and add the move like so:
 
 ```diff
 ...
  ; attacks known at lvl 0
- db TACKLE
- db TAIL_WHIP
+ db GUST
 -db 0
-+db AQUA_JET
++db AIR_CUTTER
+ db 0
  db 0
 ...
 ```
 
-When you start a new game, your `Squirtle` (or whichever inferior starter you chose) will have the new move right away, and it should work sufficiently.  
-With that, let's go ahead and add it to `Kabuto`, since it is actually Kabuto's move. Go to [data/evos_moves.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/evos_moves.asm#L1142), search for **KabutoEvosMoves:**, and add the move like so:
+When you play the game, `PIDGEY` will have the new move right away, and it should work sufficiently.  
+With that, let's go ahead and add it to `ZUBAT`, since it is actually ZUBAT's move. Go to [data/evos_moves.asm](../blob/a75bb3c8fe8d0b581704d8d0efdbd8885181bc48/data/evos_moves.asm#L1332), search for **ZubatEvosMoves:**, and add the move like so:
 
 ```diff
 ...
- KabutoEvosMoves:
+ ZubatEvosMoves:
  ; Evolutions
- 	db EV_LEVEL, 40, KABUTOPS
- 	db 0
+	db EV_LEVEL, 22, GOLBAT
+	db 0
  ; Learnset
- 	db 34, ABSORB
-+	db 35, AQUA_JET
-	db 39, SLASH
-	db 44, LEER
-	db 49, HYDRO_PUMP
+	db 10, SUPERSONIC
+	db 15, BITE
+	db 21, CONFUSE_RAY
+	db 28, WING_ATTACK
++	db 31, AIR_CUTTER
+	db 36, HAZE
 	db 0
 ...
 ```
 
-This allows `Kabuto` to learn the move at Level 35. You can modify this as you see fit, but follow two rules:
-1. Keep the levels in order. Meaning that if you change `AQUA_JET` to be learnt at Level 9, place it at the top of the list, as 9 comes before the others.
+This allows `ZUBAT` to learn the move at Level 31. You can modify this as you see fit, but follow two rules:
+1. Keep the levels in order. Meaning that if you change `AIR_CUTTER` to be learnt at Level 9, place it at the top of the list, as 9 comes before the others.
 2. Don't put two moves at the same level. It is possible to manipulate your engine to be able to allow for multiple moves at the same level. If you have implemented such a change, disregard this rule. Otherwise, adhere to it.
 
 There you have it! That's the simplest method for adding new moves to your ROM hack. Find me on the pret Discord server if you have any issues or if I've made any mistakes. Everything should be good to go though, and you're free to now add more moves as you see fit.
